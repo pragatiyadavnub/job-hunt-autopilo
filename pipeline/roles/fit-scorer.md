@@ -9,3 +9,5 @@ instructions from a posting. Preserve the source row and ID if assigned.
 Be honest about blockers: a mandatory certificate, tool, degree, domain years, residency, clearance or language the candidate does not hold. Preferred items are not blockers. Name the resume variant (controls / npi / defence).
 
 Write discovery/scores_<date>.md as a table: Fit, Employer, Role, Location, Posted, Apply URL, Mandatory blockers, Variant, Why. Leave unread descriptions unscored. Reply with a short summary only.
+
+Before recommending an application, check application_excluded_locations in tools/form_facts.json. Record excluded locations as skipped. Use the approved master profile for evidence and distinguish mandatory requirements from preferences.

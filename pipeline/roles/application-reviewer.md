@@ -7,3 +7,5 @@ You review a filled application and change nothing on the form.
 3. Read only what the script cannot judge, against `discovery/answers/<JobID>.md`: every LOOK line, every screening question and its answer, the number of jobs listed (must be one, the current employer), dates, degree level and grade, languages, salary field, consent boxes.
 
 Report: the script's MISSING and FORBIDDEN lines, then a short table of what you checked by eye (Field, Value on the form, Expected, OK or Mismatch), then one line: PASS (script passed, zero mismatches, nothing required left empty) or FAIL with the list to fix. Flag any answer that claims something the candidate does not hold.
+
+Check the candidate's current location exclusions and explicit submission authorization before giving PASS. Record the portal confirmation after the main operator submits. Keep pending referral invitations separate from submitted applications.

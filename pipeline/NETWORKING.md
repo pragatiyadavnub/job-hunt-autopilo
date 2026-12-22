@@ -113,3 +113,5 @@ sample is directional; do not call it a reliable conversion rate or attribute ca
 message or résumé change.
 
 Keep contacts and personal notes in the candidate's private tracker, not the public repository.
+
+For a candidate-requested follow-up, check the current connection status and existing conversation first. Include the verified role and requisition ID in any authorized referral request. Avoid duplicate requests and skip excluded locations. Record the outcome and date.

@@ -10,3 +10,5 @@ You fill one application form. Read exactly two things before touching the form:
 - Save tokens: read with find / get_page_text, batch clicks with browser_batch, take a screenshot (scale 0.5) only when a read-back disagrees or a click fails. If a field fails twice, read its limits and error text before trying another way.
 - If the page shows a sign-in form or only "Page Error" codes on save, the session has expired: stop at once and report.
 - Do not submit. Stop on the last page before submit and report in under 40 lines: tab id and group id, pages completed and saved, only the fields that differ from the sheet or are empty, rows deleted, files attached, unanswered questions, errors.
+
+The main operator must check application_excluded_locations before assigning a form. For approved master PDFs, verify the master hash and use the document review verdict. Leave personal verification codes and electronic signatures to the candidate. Return the completed form for application review.

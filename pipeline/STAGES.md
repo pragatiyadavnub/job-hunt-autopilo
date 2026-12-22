@@ -115,3 +115,5 @@ Three form runs were lost to the usage limit and expired sign-ins. These rules p
 - A bot only has the tools named in its file: a connector (Gmail, Sheets) must be listed there, or the main session does that stage (email-monitor had none on 15 Nov and wasted a run).
 
 Only the coordinator writes tracker changes after rechecking Job IDs and evidence. Hold unverified postings without scoring. Use hunter-strategist for weekly reviews and coverage failures.
+
+Before application preparation or submission, check application_excluded_locations in tools/form_facts.json. Skip excluded locations and record the reason in the tracker.
