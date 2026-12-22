@@ -12,6 +12,7 @@ from hunt_all import HERE,OUT,run,save
 from hunter import canonical
 import smart_watch
 import portal_watch
+import company_directory
 
 def profile_config():
     import os
@@ -58,6 +59,10 @@ def main():
             groups.append(json.loads((OUT/"scoring.json").read_bytes()) if name=="feed" else result)
         except Exception as e:
             errors[name]=str(e)[:180]
+    try:
+        company_directory.build(OUT)
+    except Exception as e:
+        errors["company_directory"] = str(e)[:180]
     with (HERE/"tracker_index.csv").open(encoding="utf-8-sig") as f:
         rows=list(merge(groups,csv.DictReader(f,delimiter="|")))
     save(OUT/"daily.json",dict(as_of=time.time(),master_sha256=profile_config()["sha256"],errors=errors,candidates=rows))

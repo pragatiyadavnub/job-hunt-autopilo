@@ -97,3 +97,16 @@ The 3% figure is an interview rate, not a reply rate. It cannot establish whethe
 ## What remains unconfirmed
 
 No India/Gulf source/channel interview-rate comparison was found. Current Naukri India terms could not be inspected through the research browser. Adzuna coverage and free quota for the target countries were not established from current official documentation. No independent live accuracy benchmark was found for Workday form-filling agents or commercial auto-apply tools. Saudi classification of planning and project-controls roles must be checked against the official occupation list and actual job duties.
+
+## India employer directory
+
+The optional company directory import creates a private research queue from the
+Company directory section of a Markdown guide. Import once with
+`python -I tools/company_directory.py <guide.md>`. The import refuses to
+overwrite an existing snapshot. Daily Hunter rebuilds
+`discovery/hunter/india_research_queue.json` from that snapshot when present.
+The queue identifies configured sources and prioritizes Gujarat references for
+review. A reference city is not a job location. Verify the official career
+site, public feed documentation and access permissions before configuring a
+source. Directory entries are not verified vacancies and never enter scoring
+or applications without the usual employer posting checks.
