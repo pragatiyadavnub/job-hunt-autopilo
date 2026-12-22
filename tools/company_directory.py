@@ -54,7 +54,7 @@ def research_queue(rows, feed_names=(), portal_names=()):
         result.append(dict(row, status=status))
     return sorted(result, key=lambda r: (
         r["status"] != "verify career site and feed",
-        r["category"] != "Gujarat targets", r["name"].casefold()))
+        r["name"].casefold()))
 
 
 def build(root=OUT):

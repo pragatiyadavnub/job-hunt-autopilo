@@ -32,3 +32,8 @@ class CompanyDirectoryTests(unittest.TestCase):
         self.assertEqual([r["name"] for r in result], ["Other", "Demo Ltd", "Portal"])
         self.assertEqual(result[1]["status"], "feed configured")
         self.assertEqual(result[2]["status"], "portal configured")
+
+    def test_regions_have_equal_priority(self):
+        rows = [dict(name="Zeta", category="Gujarat targets"),
+                dict(name="Alpha", category="Other India targets")]
+        self.assertEqual([r["name"] for r in research_queue(rows)], ["Alpha", "Zeta"])

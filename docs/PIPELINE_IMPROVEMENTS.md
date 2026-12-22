@@ -105,8 +105,8 @@ Company directory section of a Markdown guide. Import once with
 `python -I tools/company_directory.py <guide.md>`. The import refuses to
 overwrite an existing snapshot. Daily Hunter rebuilds
 `discovery/hunter/india_research_queue.json` from that snapshot when present.
-The queue identifies configured sources and prioritizes Gujarat references for
-review. A reference city is not a job location. Verify the official career
+The queue identifies configured sources and sorts remaining employers by name.
+Regions receive equal priority. A reference city is not a job location. Verify the official career
 site, public feed documentation and access permissions before configuring a
 source. Directory entries are not verified vacancies and never enter scoring
 or applications without the usual employer posting checks.
