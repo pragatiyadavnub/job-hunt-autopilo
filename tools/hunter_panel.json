@@ -1,0 +1,11 @@
+{
+ "active":["fictiv","airbound","baya","pyka"],
+ "roles":"project|program(me)?|pmo|planning|delivery|npi|npd|industrialization|industrialisation|locali[sz]ation|supplier development|supply manager|technical buyer|product development",
+ "locations":"india|bangalore|bengaluru|delhi|chennai|pune|mumbai|noida|gurgaon|gurugram|hyderabad|surat|vadodara|ahmedabad|gujarat|maharashtra",
+ "directory":{
+  "fictiv":{"name":"Fictiv","system":"greenhouse","board":"fictiv","sector":"manufacturing","careers":"https://job-boards.greenhouse.io/fictiv"},
+  "baya":{"name":"Baya Systems","system":"greenhouse","board":"bayasystems","sector":"semiconductors","careers":"https://job-boards.greenhouse.io/bayasystems"},
+  "airbound":{"name":"Airbound","system":"ashby","board":"airbound","sector":"aerospace","careers":"https://jobs.ashbyhq.com/airbound"},
+  "pyka":{"name":"Pyka","system":"lever","board":"pyka","sector":"aerospace","careers":"https://jobs.lever.co/pyka"}
+ }
+}
