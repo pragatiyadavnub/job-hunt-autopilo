@@ -16,6 +16,7 @@ import requests
 HERE = Path(__file__).resolve().parent
 if __name__ == "__main__":
     sys.path.insert(0, str(HERE))
+from hunter_runner import Stage, main as run_pipeline
 import ats_watch
 import hunter
 from posting_guard import guard
@@ -304,6 +305,8 @@ def publish(cfg,root,state,report,start):
 
 
 if __name__=="__main__":
+    if not any(arg.split("=")[0] in ("--config","--budget","--size") for arg in sys.argv[1:]):
+        sys.exit(run_pipeline())
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config",type=Path,default=HERE/"hunter_panel.json")
     parser.add_argument("--budget",type=int,default=12)

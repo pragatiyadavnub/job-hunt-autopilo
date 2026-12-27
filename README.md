@@ -53,17 +53,29 @@ Everything personal has been removed; you add your own facts in the setup files.
 Minimum setup:
 
 ```bash
-python -m venv venv
-pip install python-jobspy==1.4.1 reportlab pypdf requests beautifulsoup4
+python -I tools/setup_doctor.py  # run with the environment described in docs/SETUP_INVENTORY.md
 ```
 
 Then copy the four example files and fill them in (details in [Set up](#-set-up-stage-0)):
 `CLAUDE.template.md` → `CLAUDE.md`, `tools/resume_content.example.json`,
 `tools/form_facts.example.json`, `tools/discover_config.example.json`.
 
+> First-run readiness and the tool inventory are in [docs/SETUP_INVENTORY.md](docs/SETUP_INVENTORY.md). Ask the candidate which optional tools to connect.
 > New to agents? Start with [`docs/ONBOARDING.md`](docs/ONBOARDING.md) and [`docs/SETUP.md`](docs/SETUP.md).
 > Claude Code users may install Anthropic skills with `/plugin marketplace add anthropics/skills`;
 > Codex users do not need that plugin and should start with `AGENTS.md` and `CODEX.md`.
+
+---
+
+## Working across AI agents
+
+Claude Code, Codex and Antigravity use the same pipeline guides and portable tools. Start with the entry file for your agent: [CLAUDE.template.md](CLAUDE.template.md), [AGENTS.md](AGENTS.md) and [CODEX.md](CODEX.md), or [ANTIGRAVITY.md](ANTIGRAVITY.md). Follow [docs/MAINTAINING.md](docs/MAINTAINING.md) when coordinating shared changes.
+
+Employer and board coverage depends on each site and connection. The Hunter records failures and defers searches during a board cooldown. A readable job description and human judgment remain important for scoring. A preferred experience minimum prompts review of the job and available salary rather than an automatic junior classification.
+
+For employer pages that need JavaScript, `tools/js_page.py` can provide an optional fallback when configured. It does not guarantee access to every site. See the setup inventory and third-party notices before enabling extra tools.
+
+Keep résumés, job leads, email, tracker data, credentials and personal settings out of public repositories. Run the privacy checks and inspect the changes before publishing.
 
 ---
 
@@ -398,3 +410,11 @@ For a seven-day comparison, log the actual model, measured tokens where availabl
 new postings, verified fits above 50, successful scans, failures and interviews by source
 privately. Leave missing observations blank. Compare tokens per relevant vacancy only
 for measured runs with a positive denominator. Report interview counts by cohort.
+
+## Verify the application queue
+
+Export the Applications tab as CSV privately. Run `python -I tools/apply_queue.py verify --sheet-export <csv>`, then `python -I tools/apply_queue.py next`. Verification expires after two hours or when the queue changes. Review flagged rows against the tracker.
+
+## Import Indeed job details
+
+If a connected Indeed tool is available, save its results as a private JSON list with jobId, company, title, location and description. Pass the file to `board_jd.py --indeed-details <json>` along with the usual output folder and input snapshots. Identity is checked before accepting text. LinkedIn reads remain attended and rate limited. Stop at access challenges.
