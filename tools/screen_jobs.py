@@ -23,6 +23,7 @@ DISC = os.path.join(ROOT, 'discovery')
 P6_LABEL = 'P6 asked (no penalty)'  # informational only: never blocks or caps
 # (pattern, points, label): hard or strong blockers for this profile.
 BLOCKERS = [
+    (r'\b(?:[8-9]|1[0-9]|20)\s*(?:\+|(?:to|[-–])\s*\d{1,2})\s*(?:years|yrs)\b', -20, 'senior range - verify minimum'),
     (r'(b\.?e\.?|b\.?tech|degree|graduate)[^.]{0,40}\bcivil', -30, 'civil degree'),
     (r'\bcivil engineer', -15, 'civil role'),
     (r'(b\.?e\.?|b\.?tech|degree)[^.]{0,25}\b(mechanical|chemical)\b'
@@ -37,7 +38,7 @@ BLOCKERS = [
      -25, 'MEP/ELV/interiors'),
     (r'\b(soc analyst|cyber ?security|penetration test|fintech|retail banking|wealth management|'
      r'hotel operations|hospitality|service desk|technical support)\b', -25, 'IT/cyber/banking/hospitality'),
-    (r'\b[1-6]\s*(-|to)\s*[4-9]\s*\+?\s*(years|yrs)', -20, 'junior years'),
+    (r'\b[1-4]\s*(-|–|to)\s*[4-5]\s*\+?\s*(years|yrs)', -20, 'junior years'),
     (r'\b(arabic|german|french|japanese|mandarin)\b[^.]{0,30}(required|mandatory|must|fluent)',
      -20, 'language required'),
     (r'\b(uae|saudi|qatari|omani|kuwaiti|emirati|gcc) nationals? only\b', -40, 'nationality'),
@@ -49,7 +50,7 @@ GOOD = [
     (r'\brisk', 3), (r'stakeholder|customer', 3), (r'procure|vendor|supplier', 4),
     (r'manufactur|fabricat|production', 5), (r'\bepc\b|capex|plant|commission', 4),
     (r'defen[cs]e|aerospace|naval|marine', 6), (r'\bnpi\b|\bnpd\b|new product', 5),
-    (r'\b1[0-9]\+?\s*(years|yrs)', 5), (r'\bpmo\b|programme|program manag', 4),
+    (r'\bpmo\b|programme|program manag', 4),
     (r'project control|planning engineer|planner|project manag', 5),
 ]
 # Company names that mark IT services or home-interior firms.
