@@ -2,6 +2,8 @@
 
 This guide helps the agent configure a new installation. Ask the candidate which capabilities they want, check what already works, and offer installation instructions for missing capabilities. Never install a paid service, enable outbound access, change security settings, or connect an account without the candidate's authorization.
 
+The agent should perform installation itself for selected free dependencies when it has access and the necessary permission. Explain the component and request any permission required by the environment. Verify the installation with the relevant doctor or a small read-only check. If an account sign-in, manual approval, platform restriction or missing access prevents the agent from proceeding, explain the specific step the user must complete. Paid services, account connections and security-setting changes require the candidate's authorization.
+
 ## Start here
 
 1. Open the repository in the chosen agent. Read AGENTS.md, the agent-specific entry file and docs/ONBOARDING.md.

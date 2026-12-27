@@ -7,7 +7,7 @@ fact: if the user has not said it, ask. Save each answer as soon as it is given.
 
 Read [SETUP_INVENTORY.md](SETUP_INVENTORY.md). Run the local setup doctor, ask which optional capabilities the candidate wants, and offer the official installation steps for each missing selected item. Recheck after installation. Verify connected tools with a small read-only test before using them.
 
-Walk through `docs/SETUP.md`. Run each check. Ask the user to install anything missing.
+Walk through `docs/SETUP.md` and run each check. For selected free tools, install missing dependencies yourself when the environment and user permissions allow. Explain what will be installed and request any required permission. Ask the user to act only for steps the agent cannot perform, such as account sign-in or a manual approval. Re-run the relevant checks afterward.
 Require the chosen agent and the Python packages needed for the selected stages. Browser access and connectors are optional for discovery; record unavailable capabilities and use the documented fallbacks.
 
 ## b. Collect inputs
