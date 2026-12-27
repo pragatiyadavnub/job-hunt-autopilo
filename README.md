@@ -67,6 +67,18 @@ Then copy the four example files and fill them in (details in [Set up](#-set-up-
 
 ---
 
+## Working across AI agents
+
+Claude Code, Codex and Antigravity use the same pipeline guides and portable tools. Start with the entry file for your agent: [CLAUDE.template.md](CLAUDE.template.md), [AGENTS.md](AGENTS.md) and [CODEX.md](CODEX.md), or [ANTIGRAVITY.md](ANTIGRAVITY.md). Follow [docs/MAINTAINING.md](docs/MAINTAINING.md) when coordinating shared changes.
+
+Employer and board coverage depends on each site and connection. The Hunter records failures and defers searches during a board cooldown. A readable job description and human judgment remain important for scoring. A preferred experience minimum prompts review of the job and available salary rather than an automatic junior classification.
+
+For employer pages that need JavaScript, `tools/js_page.py` can provide an optional fallback when configured. It does not guarantee access to every site. See the setup inventory and third-party notices before enabling extra tools.
+
+Keep résumés, job leads, email, tracker data, credentials and personal settings out of public repositories. Run the privacy checks and inspect the changes before publishing.
+
+---
+
 ## 🔁 The pipeline
 
 ```mermaid

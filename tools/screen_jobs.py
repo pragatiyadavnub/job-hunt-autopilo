@@ -169,6 +169,13 @@ def level(job):
         said = f'asks {low}-{top} years'
         return ('', said) if manager and low >= MANAGER_LOW else ('junior', said)
     said = f'asks {open_min}+ years'
+    # A preferred minimum is not an experience ceiling. Review the duties and pay.
+    description = str(job.get('description') or '')
+    sentences = re.split(r'(?<=[.!?])\s+|\n', description)
+    relevant = [line for line in sentences if experience_asked(line)]
+    if relevant and all(re.search(r'\b(preferred|desirable|advantage|nice to have)\b', line, re.I)
+                        for line in relevant):
+        return 'check', said + ' preferred; review role and salary'
     if region_tier(str(job.get('location') or '')) > 2:  # overseas postings often state a low open minimum
         return ('', said) if manager else ('check', said)
     return ('check' if manager else 'junior'), said

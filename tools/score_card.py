@@ -21,7 +21,8 @@ Columns the reader fills:
   industry_quote  words from the posting, its title or the employer's name that show the industry
   must_missing  what the text calls essential and the candidate lacks, as  item :: exact words | item :: exact words
   listed_missing  the same for items listed without "must", "required", "essential" (5 points each)
-  force         optional: closed | pay | company_group | language | work_rights   with exact words in force_quote
+  force         optional: closed | pay | company_group | language | work_rights | rail | nuclear | automotive |
+                fabrication | installation_abroad (site installation outside India)   with exact words in force_quote
                 (closed: page address, date read and the notice)
   repeat_checked  Job ID the tool named, once opened and found to be a different job
 Every quote must be in the stored job text. Nothing is fetched and no application is touched.
@@ -46,8 +47,8 @@ FACTS = ["posting_id", "url", "employer", "title", "location"]
 JUDGED = ["core", "core_quote", "main", "proven", "proven_by", "industry", "industry_quote", "must_missing", "listed_missing", "force", "force_quote",
           "repeat_checked"]
 RESULT = ["experience", "role", "level", "proof", "field", "hard", "place", "fit", "decision", "reason", "notes", "errors"]
-SKIP_CORE = {"construction", "software", "oil_gas"}
-OTHER_CORE = {"procurement", "finance", "sales", "quality", "design", "service", "marketing", "hr", "other"}
+SKIP_CORE = {"construction", "software", "oil_gas", "design"}
+OTHER_CORE = {"procurement", "finance", "sales", "quality", "service", "marketing", "hr", "other"}
 # 100 points: duties done 35, project work as the main job 15, industry 15, requirements 15, level 10, place 10.
 # Until 25 Dec 2026 title, years and city alone reached 68, so jobs far from the candidate's work passed.
 MAIN = {"main": 15, "half": 8, "small": 3, "none": 0}
@@ -64,7 +65,8 @@ EITHER = re.compile(r"\b(?:or equivalent|or related|or similar|any of|any one of
 HOME_RE = re.compile(r"\bhome_city\b", re.I)
 HEADING = re.compile(r"\b(?:requirements?|qualifications?|must|essential|required|preferred|desirable|skills|"
                      r"experience|education|responsibilities|duties|benefits|profile|about you)\b", re.I)
-FORCE = {"closed", "pay", "company_group", "language", "work_rights"}
+RULED_OUT = {"rail", "nuclear", "automotive", "fabrication", "installation_abroad"}  # candidate, 26 Dec 2026
+FORCE = {"closed", "pay", "company_group", "language", "work_rights"} | RULED_OUT
 
 
 def norm(text):
@@ -238,6 +240,8 @@ def score(card, text, rows, old=False, names=None):
             errors.append("closed needs the page address, the date it was read (yyyy-mm-dd) and the notice in force_quote")
     elif force == "company_group" and quoted(r["force_quote"], r["employer"]):
         pass
+    elif force in RULED_OUT and quoted(r["force_quote"], r["employer"] + " | " + r["title"]):
+        pass
     elif force:
         checks.append((force, r["force_quote"]))
         if force == "language" and re.search("preferred", must_problem("language", r["force_quote"], text)):
@@ -268,6 +272,9 @@ def score(card, text, rows, old=False, names=None):
 
     rights = screen_jobs.eligibility_blocker(r["title"] + "\n" + text, r["location"])  # "UAE Nationals Only" is often only in the title
     repeats = [j for j in repeat_of(r["employer"], r["title"], rows) if j not in re.findall(r"J\d+", r["repeat_checked"])]
+    if force == "installation_abroad" and screen_jobs.region_tier(r["location"]) in (0, 2):
+        errors.append("installation_abroad is only for jobs outside India")
+        r["errors"] = "; ".join(errors)
     if errors:
         r["decision"], r["reason"] = "error", "read again"
     elif force:

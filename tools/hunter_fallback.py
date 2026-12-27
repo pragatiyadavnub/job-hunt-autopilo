@@ -48,6 +48,14 @@ def collect(path, today, limit=None, scrape=None, pause=time.sleep):
         from jobspy import scrape_jobs
         scrape = scrape_jobs
     data = json.loads(path.read_text(encoding="utf8"))
+    import discover
+    config_path = Path(__file__).parent / 'discover_config.json'
+    if not config_path.exists():
+        config_path = Path(__file__).parent / 'discover_config.example.json'
+    config = json.loads(config_path.read_text(encoding='utf8'))
+    boards = {task['board'] for task in data['tasks'].values()}
+    allowed, cooldown_notes = discover.cooldown_gate([{'site': board} for board in boards], config)
+    allowed_boards = {item['site'] for item in allowed}
     results_path = path.with_name("fallback_vacancies.json")
     prior = json.loads(results_path.read_text(encoding="utf8")) if results_path.exists() else []
     records = {r["url"]: r for r in prior}
@@ -57,7 +65,7 @@ def collect(path, today, limit=None, scrape=None, pause=time.sleep):
     for task in tasks:
         if limit is not None and done >= limit:
             break
-        if task["next_due"] > str(today) or task["board"] in stopped:
+        if task["next_due"] > str(today) or task["board"] in stopped or task['board'] not in allowed_boards:
             continue
         if task.get("last_gap_seen", "") < str(today - dt.timedelta(days=7)):
             continue
@@ -98,6 +106,7 @@ def collect(path, today, limit=None, scrape=None, pause=time.sleep):
             task.update(status="error", error=type(exc).__name__)
             stopped.add(task["board"])  # do not hammer a failing board through another employer
         done += 1
+        discover.record_cooldown({task['board']})
         # Output first; if interrupted before queue save, URL dedup makes retry idempotent.
         save(results_path, list(records.values()))
         save(path, data)

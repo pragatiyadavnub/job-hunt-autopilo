@@ -7,7 +7,7 @@ from urllib.parse import urlsplit, parse_qs
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import portal_search as ps, employer_watch as ew, hunter_enrichment as he
-import posting_guard, hunter, employer_pages, jd_store, decision_log
+import posting_guard, hunter, employer_pages, jd_store, decision_log, js_page
 from bs4 import BeautifulSoup
 
 def load(f):
@@ -435,7 +435,7 @@ def finish(rows,out,max_age_days=30):
             if row is None or row.get('jd_evidence'):continue
             if item.get('listed_as') and item.get('jd_evidence'):row.update(title=item['title'],company=item['company'],listed_as=item['listed_as'])
             if item.get('jd_evidence') and accept(row,item,item['jd_evidence']):continue
-            row['reason']=item.get('reason') or 'no confirmed description'
+            if not str(row.get('reason') or '').startswith('Obscura'):row['reason']=item.get('reason') or 'no confirmed description'
     ready=[]
     pending=[]
     nk=load(out/'naukri.json') if (out/'naukri.json').exists() else []
@@ -558,6 +558,9 @@ def main():
             futures=[pool.submit(fn,rows,a.out) for fn in (recover,public_boards,naukri,agencies)]
             for f in futures:f.result()
         direct_fallback(rows,a.out)
+        got,tried=js_page.backup(rows,accept)
+        he.save(a.out/'js_page.json',[r for r in rows if r.get('jd_evidence')=='Obscura page'])
+        print(got,'of',tried,'empty employer pages read with Obscura',flush=True)
     finish(rows,a.out,max_age_days=a.max_age_days)
     if a.live:
         jd_store.save_many([x for x in rows if x.get('jd_evidence')],source='board_jd')
