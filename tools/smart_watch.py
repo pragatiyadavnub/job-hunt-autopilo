@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from hunt_all import save, guard, delay
 
-TENANTS = ["BoschGroup", "AveryDennison", "Ramboll3", "ASSYSTEM", "AECOM2", "TurnerTownsend"]
+TENANTS = ["BoschGroup", "AveryDennison", "Ramboll3", "ASSYSTEM", "AECOM2", "TurnerTownsend", "WesternDigital", "VeoliaEnvironnementSA", "SEGULATechnologies"]
 BASE = "https://api.smartrecruiters.com/v1/companies/"
 TARGET = re.compile(r"project|program(me)? manager|pmo|npi|npd|industriali[sz]ation|planning engineer",re.I)
 LEAD = re.compile(r"project manager|program manager|project management|project planning|pmo|npd|npi",re.I)

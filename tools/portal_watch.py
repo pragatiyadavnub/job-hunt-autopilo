@@ -125,11 +125,11 @@ def scan(root=OUT,reader=read_page):
             else:
                 try:
                     page=reader(url)
-                    rec=dict(row=extract(company,system,url,page),until=time.time()+82800)
+                    rec=dict(row=extract(company,system,url,page),until=time.time()+21600)
                 except Exception as exc:
                     if not isinstance(exc,(ValueError,KeyError,TypeError,AttributeError)):
                         stopped.add(host)
-                    rec=dict(error=str(exc)[:140],until=time.time()+82800)
+                    rec=dict(error=str(exc)[:140],until=time.time()+(7200 if "timeout" in str(exc).lower() else 82800))
                 state[key]=rec
                 save(cache,state)
                 time.sleep(1)

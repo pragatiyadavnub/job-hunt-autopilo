@@ -10,7 +10,7 @@ if __name__=="__main__":
 from pypdf import PdfReader
 from hunt_all import HERE,OUT,run,save
 from hunter import canonical
-import smart_watch
+import smart_watch, workable_watch
 import portal_watch
 import company_directory
 
@@ -52,7 +52,7 @@ def main():
     cfg=json.loads((HERE/"hunter_panel.json").read_bytes())
     errors={}
     groups=[]
-    for name,fn in [("portal",portal_watch.scan),("smart",lambda root: smart_watch.scan(root,60)),
+    for name,fn in [("workable",workable_watch.scan),("portal",portal_watch.scan),("smart",lambda root: smart_watch.scan(root,60)),
                     ("feed",lambda root: run(cfg,root,budget=20))]:
         try:
             result=fn(OUT)
@@ -65,7 +65,22 @@ def main():
         errors["company_directory"] = str(e)[:180]
     with (HERE/"tracker_index.csv").open(encoding="utf-8-sig") as f:
         rows=list(merge(groups,csv.DictReader(f,delimiter="|")))
+    previous=OUT/"daily.json"
+    old=json.loads(previous.read_bytes()) if previous.exists() else {}
+    prior={canonical(x["url"]) for x in old.get("candidates",[])}
+    save(OUT/"delta.json",dict(previous=old.get("as_of"),added=[x["url"] for x in rows if canonical(x["url"]) not in prior],retained=sum(canonical(x["url"]) in prior for x in rows)))
     save(OUT/"daily.json",dict(as_of=time.time(),master_sha256=profile_config()["sha256"],errors=errors,candidates=rows))
+    from hunter_health import summarize
+    save(OUT/"health.json", summarize(OUT))
+    from triage_daily import triage
+    facts_path = HERE/"form_facts.json"
+    facts = json.loads(facts_path.read_text(encoding="utf-8-sig")) if facts_path.exists() else {}
+    save(OUT/"triage.json", triage(rows, facts.get("application_excluded_locations", [])))
+    from lead_review import consolidate
+    from screen_jobs import screen
+    with (HERE/"tracker_index.csv").open(encoding="utf-8-sig") as f:
+        save(OUT/"combined_review.json",consolidate(OUT, rows, csv.DictReader(f,delimiter="|")))
+    save(OUT/"screen_daily.json",screen(rows))
     print("Approved resume read",len(resume),"characters. Candidates for scoring",len(rows),"errors",errors)
 
 if __name__=="__main__":
